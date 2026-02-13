@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkmusic QR</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow: hidden;
+    }
+
+    body {
+      background: #ffffff;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    body img {
+      display: block;
+      height: auto;
+    }
+
+    /* 각 뷰 (스크롤 스냅 단위) */
+    .view {
+      height: 100dvh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2em;
+      overflow: hidden;
+      padding: 2em 0;
+    }
+
+    .view img {
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* 뷰3: 10번 배경 처리 */
+    .view-3 {
+      position: relative;
+    }
+
+    .view-3 > *:not(.bg-bottom) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bg-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 0;
+    }
+
+    .bg-bottom img {
+      width: 100%;
+    }
+
+    .hero-text {
+      color: #21272A;
+      text-align: center;
+    }
+
+    /* 1: 30% */
+    .img-1 { width: 30%; }
+    .img-1 img { width: 100%; }
+
+    /* 2: 90% */
+    .img-2 { width: 90%; }
+    .img-2 img { width: 100%; }
+
+    /* 3: 90% */
+    .img-3 { width: 90%; }
+    .img-3 img { width: 100%; }
+
+    /* 4-1, 4-2: 채우기, gap 1em */
+    .row-4 {
+      display: flex;
+      width: 90%;
+      gap: 1em;
+    }
+    .row-4 img {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 5: 90% */
+    .img-5 { width: 90%; }
+    .img-5 img { width: 100%; }
+
+    /* 6: 10% */
+    .img-6 { width: 10%; }
+    .img-6 img { width: 100%; }
+
+    /* 7: 60% */
+    .img-7 { width: 60%; }
+    .img-7 img { width: 100%; }
+
+    /* 8-1, 8-2, 8-3: 채우기, gap 1em */
+    .row-8 {
+      display: flex;
+      width: 90%;
+      gap: 1em;
+    }
+    .row-8 img {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 9: 20%, 오른쪽 정렬 */
+    .img-9 {
+      width: 20%;
+      align-self: flex-end;
+    }
+    .img-9 img { width: 100%; }
+
+    @media (max-width: 768px) {
+      .row-4,
+      .row-8 {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .row-4 img,
+      .row-8 img {
+        width: 100%;
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 뷰1: 1, 2 -->
+  <section class="view view-1">
+    <p class="hero-text">AI Music Service,<br>Powered By AI Music Search</p>
+    <div class="img-1"><img src="image/1.png" alt="1"></div>
+    <div class="img-2"><img src="image/2.png" alt="2"></div>
+  </section>
+
+  <!-- 뷰2: 3, 4, 5 -->
+  <section class="view view-2">
+    <div class="img-3"><img src="image/3.png" alt="3"></div>
+    <div class="row-4">
+      <img src="image/4-1.png" alt="4-1">
+      <img src="image/4-2.png" alt="4-2">
+    </div>
+    <div class="img-5"><img src="image/5.png" alt="5"></div>
+  </section>
+
+  <!-- 뷰3: 6, 7, 8, 9, 10(배경) -->
+  <section class="view view-3">
+    <div class="img-6"><img src="image/6.png" alt="6"></div>
+    <div class="img-7"><img src="image/7.png" alt="7"></div>
+    <div class="row-8">
+      <img src="image/8-1.png" alt="8-1">
+      <img src="image/8-2.png" alt="8-2">
+      <img src="image/8-3.png" alt="8-3">
+    </div>
+    <div class="img-9"><img src="image/9.png" alt="9"></div>
+    <div class="bg-bottom"><img src="image/10.png" alt="10"></div>
+  </section>
+</body>
+</html>
